@@ -354,3 +354,34 @@
     font-size: 2.2rem;
   }
 }
+
+/* ============ Editorial home hero ============ */
+@media (max-width: 768px) {
+  .hero--editorial {
+    padding-bottom: 2.5rem;
+  }
+
+  .hero--editorial .hero-contents {
+    padding: 6.5rem 20px 2.5rem;
+  }
+
+  .hero-frame {
+    padding: 0 16px;
+  }
+
+  .hero-frame__photo {
+    aspect-ratio: 4 / 3.4;
+    clip-path: polygon(
+      0 12%, 14% 8%, 28% 10%, 42% 3%, 56% 6%, 70% 0, 84% 5%, 100% 4%,
+      100% 100%, 0 100%
+    );
+  }
+
+  .stay-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: -2.5rem 12px 0;
+  }
+}

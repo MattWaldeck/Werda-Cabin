@@ -1,7 +1,7 @@
 /* ============ Design Tokens ============ */
 :root {
-  --color-bg: #faf7f0;
-  --color-bg-alt: #f2ede1;
+  --color-bg: #f3f0e8;
+  --color-bg-alt: #e9e4d8;
   --color-ink: #2b2b26;
   --color-ink-soft: #5a564c;
   --color-forest: #2f3d2f;
@@ -13,9 +13,11 @@
   --color-border: rgba(43, 43, 38, 0.1);
   --shadow-soft: 0 10px 30px rgba(43, 43, 38, 0.08);
   --shadow-strong: 0 20px 45px rgba(43, 43, 38, 0.16);
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --radius: 14px;
+  --font-display: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 10px;
+  --radius-sm: 6px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -59,7 +61,7 @@ body.no-scroll {
 h1,
 h2 {
   text-wrap: balance;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -78,10 +80,28 @@ h3,
 h4,
 h5 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 400;
+  line-height: 1.12;
   margin: 0 0 1rem;
   color: var(--color-forest-dark);
+}
+
+h3,
+h4,
+h5 {
+  font-weight: 500;
+}
+
+/* Every heading can end on an italic serif phrase */
+h1 em,
+h2 em,
+.stay-card em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.12em;
+  letter-spacing: 0;
+  line-height: 1;
 }
 
 p {
@@ -123,9 +143,9 @@ a {
 .btn {
   display: inline-block;
   padding: 0.9rem 2rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.95rem;
   border: 1px solid transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -143,19 +163,19 @@ a {
 }
 
 .btn-primary {
-  background-color: var(--color-terracotta);
+  background-color: var(--color-forest-dark);
   color: var(--color-white);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-terracotta-dark);
+  background-color: var(--color-forest);
   box-shadow: var(--shadow-soft);
 }
 
 .btn-outline {
   background-color: transparent;
   color: var(--color-forest-dark);
-  border-color: var(--color-forest-dark);
+  border-color: rgba(32, 43, 32, 0.35);
 }
 
 .btn-outline:hover {
@@ -194,12 +214,12 @@ a {
   box-shadow: 0 1px 0 var(--color-border);
 }
 
-.navbar:not(.is-scrolled):not(.menu-open) .logo span,
-.navbar:not(.is-scrolled):not(.menu-open) .navbar-option > a:not(.bookNow) {
+.hero:not(.hero--editorial) .navbar:not(.is-scrolled):not(.menu-open) .logo span,
+.hero:not(.hero--editorial) .navbar:not(.is-scrolled):not(.menu-open) .navbar-option > a:not(.bookNow) {
   color: var(--color-white);
 }
 
-.navbar:not(.is-scrolled):not(.menu-open) .hamburger span {
+.hero:not(.hero--editorial) .navbar:not(.is-scrolled):not(.menu-open) .hamburger span {
   background: var(--color-white);
 }
 
@@ -225,9 +245,10 @@ a {
 }
 
 .navbar .logo span {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 500;
   color: var(--color-forest-dark);
 }
 
@@ -255,11 +276,11 @@ a {
 }
 
 .bookNow {
-  background-color: var(--color-terracotta);
+  background-color: var(--color-forest-dark);
   color: var(--color-white) !important;
-  padding: 0.6rem 1.4rem;
-  border-radius: 999px;
-  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
   transition: background-color 200ms ease, transform 160ms var(--ease-out);
 }
 
@@ -268,7 +289,7 @@ a {
 }
 
 .bookNow:hover {
-  background-color: var(--color-terracotta-dark);
+  background-color: var(--color-forest);
 }
 
 .bookNow--mobile {
@@ -358,7 +379,8 @@ a {
 
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 4.5rem);
-  line-height: 1.02;
+  font-weight: 300;
+  line-height: 1.05;
   color: var(--color-white);
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
   margin-bottom: 1.25rem;
@@ -435,6 +457,139 @@ a {
     transform: translate(-50%, -6px);
   }
 }
+
+/* ============ Editorial home hero ============ */
+.hero--editorial {
+  min-height: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  display: block;
+  text-align: center;
+  padding-bottom: 4.5rem;
+}
+
+.hero--editorial .hero-contents {
+  width: auto;
+  padding: 8.5rem 24px 3.5rem;
+}
+
+.hero--editorial .hero-contents > * {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero--editorial .hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+
+.hero-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+}
+
+.hero--editorial h1 {
+  color: var(--color-forest-dark);
+  text-shadow: none;
+  font-size: clamp(2.3rem, 5.2vw, 4.25rem);
+}
+
+.hero--editorial .hero-sub {
+  color: var(--color-ink-soft);
+  max-width: 500px;
+  font-size: 1.05rem;
+}
+
+.hero--editorial .hero-actions {
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero-frame {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Photo cut along a ridge line, like the valley's mountains */
+.hero-frame__photo {
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  clip-path: polygon(
+    0 22%, 9% 18%, 17% 20%, 26% 12%, 33% 15%, 41% 6%, 47% 9%, 55% 3%,
+    61% 7%, 68% 0, 76% 8%, 84% 5%, 92% 13%, 100% 10%, 100% 100%, 0 100%
+  );
+}
+
+.hero-frame__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  display: block;
+}
+
+.stay-card {
+  position: absolute;
+  right: 48px;
+  bottom: -2.5rem;
+  width: 250px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
+  padding: 1rem 1.15rem 0.5rem;
+  text-align: left;
+}
+
+.stay-card__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--color-forest-dark);
+}
+
+.stay-card dl {
+  margin: 0;
+}
+
+.stay-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+.stay-card dt {
+  color: var(--color-ink-soft);
+}
+
+.stay-card dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-forest-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.stay-card .fa-star {
+  color: var(--color-gold);
+  font-size: 0.8em;
+}
+
+.stay-card__muted {
+  color: var(--color-ink-soft);
+  font-weight: 400;
+}
+
 
 /* ============ Quick Facts ============ */
 .quick-facts {

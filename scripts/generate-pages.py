@@ -91,7 +91,7 @@ def head(title, desc, path, extra_ld=None, preload=None):
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style/stylesheet.css" />
@@ -161,7 +161,7 @@ BOOK = f'''
       <section id="book-now-section" class="book-now-section">
         <div class="container">
           <p class="eyebrow">Book Now</p>
-          <h2>Ready to book your stay?</h2>
+          <h2>Ready to book <em>your stay?</em></h2>
           <p>
             Choose your preferred booking platform below to view the
             calendar and reserve your stay.
@@ -397,34 +397,37 @@ def crumbs(name, path):
 # ---------------------------------------------------------------- Home
 home_hero = '''
       <div class="hero-contents">
-        <p class="hero-kicker" data-aos="fade-up">Tulbagh Valley, South Africa</p>
-        <h1 data-aos="fade-up" data-aos-delay="100">A cosy farm-stay hideaway</h1>
+        <p class="hero-kicker" data-aos="fade-up">
+          <span class="hero-kicker__dot" aria-hidden="true"></span>
+          Tulbagh Valley, Western Cape
+        </p>
+        <h1 data-aos="fade-up" data-aos-delay="100">A tiny home on a working farm, <em>beside the dam.</em></h1>
         <p class="hero-sub" data-aos="fade-up" data-aos-delay="200">
-          Tiny home living beside a dam, framed by mountains — with a
-          crackling fireplace and a wood-fired hot tub for two.
+          A crackling fireplace, a wood-fired hot tub for two, and the
+          mountains that ring the valley. Built for slow weekends.
         </p>
 
-        <div class="trust-badges" data-aos="fade-up" data-aos-delay="300">
-          <span class="badge">
-            <span class="fa fa-star" aria-hidden="true"></span>
-            4.96
-            <span class="badge-muted">(108 reviews)</span>
-          </span>
-          <span class="badge-divider" aria-hidden="true">·</span>
-          <span class="badge">Guest Favorite</span>
-          <span class="badge-divider" aria-hidden="true">·</span>
-          <span class="badge">Superhost</span>
-        </div>
-
-        <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
-          <a href="#book-now-section" class="btn btn-primary">Book your escape</a>
-          <a href="/cabin/" class="btn btn-ghost">Explore the cabin</a>
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="300">
+          <a href="#book-now-section" class="btn btn-primary">Check dates</a>
+          <a href="/cabin/" class="btn btn-outline">See the cabin</a>
         </div>
       </div>
 
-      <a href="#main" class="scroll-down-arrow" aria-label="Scroll down">
-        <span class="fa fa-chevron-down" aria-hidden="true"></span>
-      </a>'''
+      <div class="hero-frame" data-aos="fade-up" data-aos-delay="400">
+        <div class="hero-frame__photo">
+          <img src="/img/web/hero-home.webp" alt="Werda Cabin's deck and pergola overlooking vineyards and the Tulbagh mountains" width="2200" height="1650" fetchpriority="high" />
+        </div>
+        <aside class="stay-card" aria-label="The stay at a glance">
+          <p class="stay-card__title"><em>At the cabin</em></p>
+          <dl>
+            <div><dt>Sleeps</dt><dd>2 guests</dd></div>
+            <div><dt>Bed</dt><dd>1 queen</dd></div>
+            <div><dt>Hot tub</dt><dd>Wood-fired</dd></div>
+            <div><dt>Check-in</dt><dd>2 – 7 PM</dd></div>
+            <div><dt>Rating</dt><dd><span class="fa fa-star" aria-hidden="true"></span> 4.96 <span class="stay-card__muted">(108)</span></dd></div>
+          </dl>
+        </aside>
+      </div>'''
 
 HIGHLIGHTS = [
     ('HotTub', 'Wood-fired hot tub', 'Light the fire, sink in and watch the stars come out over the valley.'),
@@ -438,9 +441,8 @@ home = head(
     '/',
     [LODGING_LD],
     preload='hero-home',
-) + header('/', home_hero) + f'''
+) + header('/', home_hero, 'hero hero--editorial') + f'''
     <main id="main">
-{QUICK_FACTS}
       <section class="about-section" aria-labelledby="intro-title">
         <div class="container">
           <div class="about-contents">
@@ -449,7 +451,7 @@ home = head(
             </div>
             <div class="box-about" data-aos="fade-up" data-aos-delay="100">
               <p class="eyebrow">Welcome</p>
-              <h2 id="intro-title">A working farm, a tiny home, a slower pace</h2>
+              <h2 id="intro-title">A working farm, a tiny home, <em>a slower pace</em></h2>
               <p>
                 Werda Cabin sits on a working farm in the heart of the
                 Tulbagh Valley, where the rhythm of nature sets the pace.
@@ -471,7 +473,7 @@ home = head(
         <div class="container">
           <div class="section-title" data-aos="fade-up">
             <p class="eyebrow">Why guests love it</p>
-            <h2 id="highlights-title">Made for slow weekends</h2>
+            <h2 id="highlights-title">Made for <em>slow weekends</em></h2>
           </div>
           <div class="highlight-grid">
 ''' + '\n'.join(
@@ -489,7 +491,7 @@ home = head(
         <div class="container">
           <div class="heading-blog" data-aos="fade-up">
             <p class="eyebrow">Gallery</p>
-            <h2 id="gallery-title">Inside &amp; out</h2>
+            <h2 id="gallery-title">Inside <em>&amp; out</em></h2>
             <p>Step into the cabin's warm interior and the farmland that surrounds it.</p>
           </div>
           {gallery_grid([INSIDE[0], OUTSIDE[1], VIEWS[6], INSIDE[11], VIEWS[1], OUTSIDE[10]])}
@@ -503,7 +505,7 @@ home = head(
         <div class="container">
           <div class="section-title" data-aos="fade-up">
             <p class="eyebrow">Reviews</p>
-            <h2 id="reviews-title">Loved by 108 guests</h2>
+            <h2 id="reviews-title">Loved by <em>108 guests</em></h2>
             <p class="reviews-sub">
               Rated 4.96 out of 5 — a Guest Favorite in the top 1% of homes on Airbnb.
             </p>
@@ -541,7 +543,7 @@ cabin = head(
     [crumbs('The Cabin', '/cabin/')],
     preload='hero-cabin',
 ) + header('/cabin/', page_hero(
-    'The Cabin', 'A tiny home with a big view',
+    'The Cabin', 'A tiny home with <em>a big view</em>',
     "Everything you need for a slow weekend for two — and nothing you don't.",
 ), 'hero page-hero page-hero--cabin') + f'''
     <main id="main">
@@ -554,7 +556,7 @@ cabin = head(
             </div>
             <div class="box-about" data-aos="fade-up" data-aos-delay="100">
               <p class="eyebrow">Our Story</p>
-              <h2 id="story-title">Life at the pace of the farm</h2>
+              <h2 id="story-title">Life at the pace <em>of the farm</em></h2>
               <p>
                 Werda Cabin sits on a working farm in the heart of the
                 Tulbagh Valley, where the rhythm of nature sets the pace.
@@ -578,7 +580,7 @@ cabin = head(
           <div class="services-contents">
             <div class="box-description" data-aos="fade-up">
               <p class="eyebrow">Amenities</p>
-              <h2 id="amenities-title">What the cabin offers</h2>
+              <h2 id="amenities-title">What the cabin <em>offers</em></h2>
               <p>
                 A self-catering tiny home with everything you need for a
                 comfortable stay, from a cosy fireplace to a fully equipped kitchen.
@@ -600,7 +602,7 @@ cabin = head(
         <div class="container">
           <div class="section-title" data-aos="fade-up">
             <p class="eyebrow">Good To Know</p>
-            <h2 id="gtk-title">Before you arrive</h2>
+            <h2 id="gtk-title">Before <em>you arrive</em></h2>
           </div>
           <div class="info-grid">
 ''' + '\n'.join(
@@ -660,7 +662,7 @@ gallery = head(
     [crumbs('Gallery', '/gallery/')],
     preload='hero-gallery',
 ) + header('/gallery/', page_hero(
-    'Gallery', 'Every corner of the cabin',
+    'Gallery', 'Every corner <em>of the cabin</em>',
     f'{total} photos of the interior, the deck and hot tub, and the valley views. Tap any photo to see it full size.',
 ), 'hero page-hero page-hero--gallery') + f'''
     <main id="main">
@@ -671,9 +673,9 @@ gallery = head(
           <a href="#views">The views</a>
         </div>
       </nav>
-{gallery_section('inside', 'Inside', 'The interior', INSIDE)}
-{gallery_section('outside', 'Outside', 'Deck, hot tub &amp; garden', OUTSIDE, True)}
-{gallery_section('views', 'The Views', 'Dam, mountains &amp; sunsets', VIEWS)}
+{gallery_section('inside', 'Inside', 'The <em>interior</em>', INSIDE)}
+{gallery_section('outside', 'Outside', 'Deck, hot tub <em>&amp; garden</em>', OUTSIDE, True)}
+{gallery_section('views', 'The Views', 'Dam, mountains <em>&amp; sunsets</em>', VIEWS)}
 ''' + BOOK + FOOTER
 
 # ---------------------------------------------------------------- Reviews
@@ -684,7 +686,7 @@ reviews = head(
     [crumbs('Reviews', '/reviews/')],
     preload='hero-reviews',
 ) + header('/reviews/', page_hero(
-    'Reviews', 'Loved by 108 guests',
+    'Reviews', 'Loved by <em>108 guests</em>',
     'Rated 4.96 out of 5 — a Guest Favorite in the top 1% of homes on Airbnb.',
 ), 'hero page-hero page-hero--reviews') + f'''
     <main id="main">
